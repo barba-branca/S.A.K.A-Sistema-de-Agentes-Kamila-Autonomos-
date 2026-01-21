@@ -31,7 +31,13 @@ async def analyze_risk(request: AnalysisRequest):
         )
 
     try:
-        prices = np.array(request.historical_prices)
+        # Performance optimization: truncate history to last 500 periods
+        # Volatility is a recent metric; 500 periods ensures O(1) performance
+        historical_data = request.historical_prices
+        if len(historical_data) > 500:
+            historical_data = historical_data[-500:]
+
+        prices = np.array(historical_data)
         returns = np.diff(prices) / prices[:-1]
         volatility = np.std(returns)
 
