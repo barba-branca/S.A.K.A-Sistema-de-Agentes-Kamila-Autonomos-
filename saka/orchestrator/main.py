@@ -9,6 +9,7 @@ from saka.shared.models import (
     ErrorResponse, AgentName, SentinelRiskOutput, CronosTechnicalOutput, OrionMacroOutput
 )
 from saka.shared.security import get_api_key
+from saka.orchestrator.payload_utils import prepare_optimized_payloads
 
 # Global HTTP client
 http_client: Optional[httpx.AsyncClient] = None
@@ -52,11 +53,14 @@ async def get_kamila_decision(request: AnalysisRequest) -> dict:
         should_close = True
 
     try:
+        # Prepare optimized payloads to reduce network overhead
+        technical_payload, macro_payload = prepare_optimized_payloads(request)
+
         # Chama os agentes de análise em paralelo
         tasks = [
-            client.post(f"{SENTINEL_URL}/analyze", json=request.dict(), headers=INTERNAL_API_HEADERS),
-            client.post(f"{CRONOS_URL}/analyze", json=request.dict(), headers=INTERNAL_API_HEADERS),
-            client.post(f"{ORION_URL}/analyze_events", json=request.dict(), headers=INTERNAL_API_HEADERS)
+            client.post(f"{SENTINEL_URL}/analyze", json=technical_payload, headers=INTERNAL_API_HEADERS),
+            client.post(f"{CRONOS_URL}/analyze", json=technical_payload, headers=INTERNAL_API_HEADERS),
+            client.post(f"{ORION_URL}/analyze_events", json=macro_payload, headers=INTERNAL_API_HEADERS)
         ]
 
         responses = await asyncio.gather(*tasks, return_exceptions=True)
