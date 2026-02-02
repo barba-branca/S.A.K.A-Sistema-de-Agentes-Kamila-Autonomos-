@@ -9,11 +9,12 @@ Act as an expert Senior Frontend Developer. I need you to build a **React Dashbo
 
 ## Application Context
 S.A.K.A. is a multi-agent system where a central Orchestrator coordinates specialized agents (Sentinel for Risk, Cronos for Technicals, Orion for Macro) to make trading decisions.
+**Crucially, this dashboard is designed for the B3 (Brazilian Stock Exchange).**
 
 ## Goal
 Create a Single Page Application (SPA) dashboard that allows me to:
 1.  **Input Trading Parameters:**
-    -   **Asset Name:** (e.g., "BTC/USD")
+    -   **Asset Name:** (e.g., "PETR4", "VALE3", "ITUB4")
     -   **Historical Prices:** A list of float numbers. *Crucial:* The backend requires at least 10 data points to calculate volatility.
 2.  **Trigger Analysis:** A button to send the data to the Orchestrator.
 3.  **Visualize Results:** Display the decision returned by the "Kamila" agent.
@@ -27,8 +28,8 @@ Create a Single Page Application (SPA) dashboard that allows me to:
 **Request Body (JSON):**
 ```json
 {
-  "asset": "BTC/USD",
-  "historical_prices": [45000.0, 45100.0, 44900.0, ...] // Must have >10 items
+  "asset": "PETR4",
+  "historical_prices": [34.50, 34.80, 34.20, ...] // Must have >10 items
 }
 ```
 
@@ -37,7 +38,7 @@ Create a Single Page Application (SPA) dashboard that allows me to:
 {
   "action": "execute_trade" | "hold",
   "agent_target": "aethertrader_manager",
-  "asset": "BTC/USD",
+  "asset": "PETR4",
   "trade_type": "market",
   "side": "buy" | "sell",
   "amount_usd": 1000.0,
@@ -47,11 +48,11 @@ Create a Single Page Application (SPA) dashboard that allows me to:
 
 ## Features & UI Requirements
 
-1.  **Header:** Title "S.A.K.A. Dashboard" and a status indicator (mocked or real) for the Orchestrator connection.
+1.  **Header:** Title "S.A.K.A. B3 Dashboard" and a status indicator (mocked or real) for the Orchestrator connection.
 2.  **Input Section:**
-    -   Text Input for `Asset`.
+    -   Text Input for `Asset` (Default placeholder: "PETR4").
     -   Text Area for `Historical Prices` (accepting comma-separated values).
-    -   **"Generate Dummy Data" Button:** A helper button that automatically fills the `Historical Prices` input with 50 random realistic price points (e.g., starting at 50,000 and walking randomly) so I can test easily without typing numbers.
+    -   **"Generate Dummy Data" Button:** A helper button that automatically fills the `Historical Prices` input with 50 random realistic price points (e.g., starting at R$ 30.00 and walking randomly) so I can test easily without typing numbers.
 3.  **Action Section:**
     -   "Analyze Market" button (Primary CTA). Show a loading spinner while fetching.
 4.  **Results Section:**
@@ -67,4 +68,4 @@ Please provide the complete code for:
 3.  `components/ResultCard.jsx` (Display)
 4.  Any necessary CSS/Tailwind configuration.
 
-Make the UI look professional, using a dark theme inspired by financial terminals (Bloomberg/Binance).
+Make the UI look professional, using a dark theme inspired by financial terminals (Bloomberg/Binance), but adapted for the Brazilian market context.
