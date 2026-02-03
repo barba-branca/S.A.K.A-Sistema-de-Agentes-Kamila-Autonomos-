@@ -5,3 +5,7 @@
 ## 2024-05-22 - Orchestrator Payload Optimization
 **Learning:** Sending full historical datasets (e.g., 5000+ points) to agents that only need recent history (or none) wastes significant bandwidth and serialization time.
 **Action:** Use tailored payload preparation functions (like `prepare_sentinel_payload`) to truncate or exclude data *before* transmission. Using `model_dump(exclude={...})` prevents copying the large dataset before modification.
+
+## 2024-05-23 - Specific Agent Truncation Limits
+**Learning:** Generic truncation limits (e.g., global `MAX_HISTORY_POINTS=2000`) can be inefficient if agents have stricter specific requirements (e.g., Sentinel and Cronos only need 500). Tailoring limits to each agent maximizes savings.
+**Action:** Define specific constants (e.g., `SENTINEL_HISTORY_LIMIT`) for each consumer to minimize payload size.
