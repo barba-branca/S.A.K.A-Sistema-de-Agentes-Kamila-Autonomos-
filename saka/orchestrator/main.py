@@ -87,7 +87,7 @@ async def get_kamila_decision(request: AnalysisRequest) -> dict:
         # Obter decisão da Kamila
         kamila_response = await client.post(
             f"{KAMILA_URL}/decide",
-            json=consolidated_input.dict(),
+            json=consolidated_input.model_dump(),
             headers=INTERNAL_API_HEADERS,
             timeout=30.0
         )
