@@ -1,17 +1,17 @@
 import pytest
 from saka.shared.models import AnalysisRequest
-from saka.orchestrator.payload_utils import prepare_sentinel_payload, prepare_cronos_payload, prepare_orion_payload, MAX_HISTORY_POINTS
+from saka.orchestrator.payload_utils import prepare_sentinel_payload, prepare_cronos_payload, prepare_orion_payload, SENTINEL_HISTORY_LIMIT, CRONOS_HISTORY_LIMIT
 
 def test_prepare_sentinel_payload_truncation():
-    # Create a request with more than MAX_HISTORY_POINTS
-    long_history = [1.0] * (MAX_HISTORY_POINTS + 100)
+    # Create a request with more than SENTINEL_HISTORY_LIMIT
+    long_history = [1.0] * (SENTINEL_HISTORY_LIMIT + 100)
     request = AnalysisRequest(asset="BTC/USD", historical_prices=long_history)
 
     payload = prepare_sentinel_payload(request)
 
-    assert len(payload["historical_prices"]) == MAX_HISTORY_POINTS
-    # Verify it's the last 2000 points
-    assert payload["historical_prices"] == long_history[-MAX_HISTORY_POINTS:]
+    assert len(payload["historical_prices"]) == SENTINEL_HISTORY_LIMIT
+    # Verify it's the last N points
+    assert payload["historical_prices"] == long_history[-SENTINEL_HISTORY_LIMIT:]
 
 def test_prepare_sentinel_payload_no_truncation_needed():
     short_history = [1.0] * 100
@@ -23,13 +23,13 @@ def test_prepare_sentinel_payload_no_truncation_needed():
     assert payload["historical_prices"] == short_history
 
 def test_prepare_cronos_payload_truncation():
-    long_history = [1.0] * (MAX_HISTORY_POINTS + 50)
+    long_history = [1.0] * (CRONOS_HISTORY_LIMIT + 50)
     request = AnalysisRequest(asset="ETH/USD", historical_prices=long_history)
 
     payload = prepare_cronos_payload(request)
 
-    assert len(payload["historical_prices"]) == MAX_HISTORY_POINTS
-    assert payload["historical_prices"] == long_history[-MAX_HISTORY_POINTS:]
+    assert len(payload["historical_prices"]) == CRONOS_HISTORY_LIMIT
+    assert payload["historical_prices"] == long_history[-CRONOS_HISTORY_LIMIT:]
 
 def test_prepare_orion_payload_removes_history():
     history = [1.0] * 100
