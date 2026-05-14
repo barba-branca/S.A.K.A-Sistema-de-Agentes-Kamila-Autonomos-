@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+@theme {
+  --color-slate-900: #020617;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-slate-900);
+    color: white;
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+  }
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.glass-panel {
+  @apply bg-slate-900/50 backdrop-blur-md border border-white/10 rounded-xl overflow-hidden;
+}
