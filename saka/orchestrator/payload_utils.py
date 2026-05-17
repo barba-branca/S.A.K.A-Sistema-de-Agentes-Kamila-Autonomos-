@@ -1,11 +1,13 @@
 from saka.shared.models import AnalysisRequest
 
-MAX_HISTORY_POINTS = 2000
+# Optimization: Reduced from 2000 to 550. Agents (Cronos, Sentinel) only need ~500 points.
+# This reduces payload size by ~70% for long histories.
+MAX_HISTORY_POINTS = 550
 
 def prepare_sentinel_payload(request: AnalysisRequest) -> dict:
     """
     Prepares the payload for the Sentinel agent.
-    Truncates historical prices to the last 2000 points to save bandwidth.
+    Truncates historical prices to the last 550 points to save bandwidth.
     Sentinel only needs recent volatility data (last 500 points).
     """
     # Exclude historical_prices from initial dump to avoid copying the full list
@@ -25,7 +27,7 @@ def prepare_sentinel_payload(request: AnalysisRequest) -> dict:
 def prepare_cronos_payload(request: AnalysisRequest) -> dict:
     """
     Prepares the payload for the Cronos agent.
-    Truncates historical prices to the last 2000 points.
+    Truncates historical prices to the last 550 points.
     Cronos calculates RSI which stabilizes quickly.
     """
     payload = request.model_dump(exclude={"historical_prices"})
