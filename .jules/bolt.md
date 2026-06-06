@@ -5,3 +5,7 @@
 ## 2024-05-22 - Orchestrator Payload Optimization
 **Learning:** Sending full historical datasets (e.g., 5000+ points) to agents that only need recent history (or none) wastes significant bandwidth and serialization time.
 **Action:** Use tailored payload preparation functions (like `prepare_sentinel_payload`) to truncate or exclude data *before* transmission. Using `model_dump(exclude={...})` prevents copying the large dataset before modification.
+
+## 2024-05-24 - Legacy Test Confusion
+**Learning:** `tests/test_orchestrator.py` targets the legacy `src` directory, not the active `saka` codebase. This can lead to false confidence if one assumes all passing tests verify the active code.
+**Action:** Always verify imports in test files to confirm they target the correct module (`saka`) before relying on them.
